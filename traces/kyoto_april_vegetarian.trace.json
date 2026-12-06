@@ -1,0 +1,2702 @@
+{
+  "trace_version": 1,
+  "run_id": "kyoto-2026-04-06",
+  "mode": "offline",
+  "model": "offline-deterministic",
+  "started_at": "2026-12-04T09:35:05Z",
+  "finished_at": "2026-12-04T09:35:05Z",
+  "input": {
+    "origin": "New York (JFK)",
+    "destination": "Kyoto",
+    "dates": {
+      "start": "2026-04-06",
+      "end": "2026-04-10"
+    },
+    "budget": 1950,
+    "travelers": 1,
+    "preferences": {
+      "pace": "moderate",
+      "interests": [
+        "temples",
+        "gardens",
+        "food"
+      ],
+      "dietary": "vegetarian"
+    }
+  },
+  "status": "success",
+  "clean": true,
+  "termination_reason": "final_itinerary",
+  "steps": 9,
+  "tools": [
+    "weather_lookup",
+    "flight_lookup",
+    "hotel_lookup",
+    "attraction_lookup",
+    "day_planner"
+  ],
+  "highlights": [
+    "Step 2: flight_lookup returned NO_RESULTS. No economy flights from JFK to KIX with at most 0 stop(s). Step 3 retried with flight_lookup.",
+    "Step 4: hotel_lookup returned NO_RESULTS. No lodging in Kyoto matched neighborhood=Gion, min_rating=4.7, max_nightly=$212. 3 hotels are in the catalog; none survived the filter. Step 5 retried with hotel_lookup.",
+    "Step 7: day_planner in value mode totaled $2086, which is over the $1950 budget. Step 8 replanned with day_planner (economy mode)."
+  ],
+  "question": null,
+  "events": [
+    {
+      "step": 1,
+      "kind": "decision",
+      "thought": "I'll start with the forecast so rainy days can prefer indoor stops.",
+      "action": "tool",
+      "tool": "weather_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10"
+      }
+    },
+    {
+      "step": 1,
+      "kind": "observation",
+      "tool": "weather_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10"
+      },
+      "ok": true,
+      "result": {
+        "destination": "Kyoto",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10",
+        "days": [
+          {
+            "date": "2026-04-06",
+            "weekday": "Monday",
+            "high_c": 16,
+            "low_c": 5,
+            "conditions": "rain",
+            "precip_probability": 75,
+            "indoor_preferred": true,
+            "summary": "Rain, high 16°C / low 5°C, 75% chance of precipitation"
+          },
+          {
+            "date": "2026-04-07",
+            "weekday": "Tuesday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-04-08",
+            "weekday": "Wednesday",
+            "high_c": 18,
+            "low_c": 7,
+            "conditions": "cloudy",
+            "precip_probability": 40,
+            "indoor_preferred": false,
+            "summary": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation"
+          },
+          {
+            "date": "2026-04-09",
+            "weekday": "Thursday",
+            "high_c": 19,
+            "low_c": 8,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation"
+          },
+          {
+            "date": "2026-04-10",
+            "weekday": "Friday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 2,
+      "kind": "decision",
+      "thought": "Next I need a round-trip fare from New York (JFK) to Kyoto. I'll ask for nonstop economy first.",
+      "action": "tool",
+      "tool": "flight_lookup",
+      "arguments": {
+        "origin": "New York (JFK)",
+        "destination": "Kyoto",
+        "depart_date": "2026-04-06",
+        "return_date": "2026-04-10",
+        "passengers": 1,
+        "cabin": "economy",
+        "max_stops": 0
+      }
+    },
+    {
+      "step": 2,
+      "kind": "observation",
+      "tool": "flight_lookup",
+      "arguments": {
+        "origin": "New York (JFK)",
+        "destination": "Kyoto",
+        "depart_date": "2026-04-06",
+        "return_date": "2026-04-10",
+        "passengers": 1,
+        "cabin": "economy",
+        "max_stops": 0
+      },
+      "ok": false,
+      "result": null,
+      "error": {
+        "code": "NO_RESULTS",
+        "message": "No economy flights from JFK to KIX with at most 0 stop(s).",
+        "details": {
+          "suggestion": "Retry with max_stops=1.",
+          "max_stops": 0,
+          "cabin": "economy"
+        }
+      }
+    },
+    {
+      "step": 3,
+      "kind": "decision",
+      "thought": "No nonstop economy flight came back (No economy flights from JFK to KIX with at most 0 stop(s).). I'll allow one stop and search again.",
+      "action": "tool",
+      "tool": "flight_lookup",
+      "arguments": {
+        "origin": "New York (JFK)",
+        "destination": "Kyoto",
+        "depart_date": "2026-04-06",
+        "return_date": "2026-04-10",
+        "passengers": 1,
+        "cabin": "economy",
+        "max_stops": 1
+      }
+    },
+    {
+      "step": 3,
+      "kind": "observation",
+      "tool": "flight_lookup",
+      "arguments": {
+        "origin": "New York (JFK)",
+        "destination": "Kyoto",
+        "depart_date": "2026-04-06",
+        "return_date": "2026-04-10",
+        "passengers": 1,
+        "cabin": "economy",
+        "max_stops": 1
+      },
+      "ok": true,
+      "result": {
+        "origin": "New York",
+        "destination": "Kyoto",
+        "depart_date": "2026-04-06",
+        "return_date": "2026-04-10",
+        "cabin": "economy",
+        "max_stops": 1,
+        "offers": [
+          {
+            "id": "JFK-KIX-1-economy",
+            "origin_airport": "JFK",
+            "destination_airport": "KIX",
+            "origin_city": "New York",
+            "destination_city": "Kyoto",
+            "depart_date": "2026-04-06",
+            "return_date": "2026-04-10",
+            "stops": 1,
+            "via": "ORD",
+            "cabin": "economy",
+            "passengers": 1,
+            "price_per_person_usd": 1100,
+            "total_usd": 1100,
+            "duration_hours": 19.5,
+            "transfer_note": "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus.",
+            "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+            "source": "mock"
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 4,
+      "kind": "decision",
+      "thought": "I'll look in Gion first, rating at least 4.7, capped at $212 a night so meals and transit still fit.",
+      "action": "tool",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "check_in": "2026-04-06",
+        "check_out": "2026-04-10",
+        "guests": 1,
+        "max_nightly": 212,
+        "min_rating": 4.7,
+        "neighborhood": "Gion"
+      }
+    },
+    {
+      "step": 4,
+      "kind": "observation",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "check_in": "2026-04-06",
+        "check_out": "2026-04-10",
+        "guests": 1,
+        "max_nightly": 212,
+        "min_rating": 4.7,
+        "neighborhood": "Gion"
+      },
+      "ok": false,
+      "result": null,
+      "error": {
+        "code": "NO_RESULTS",
+        "message": "No lodging in Kyoto matched neighborhood=Gion, min_rating=4.7, max_nightly=$212. 3 hotels are in the catalog; none survived the filter.",
+        "details": {
+          "suggestion": "Drop the neighborhood or lower min_rating.",
+          "filters": {
+            "neighborhood": "Gion",
+            "min_rating": 4.7,
+            "max_nightly": 212,
+            "guests": 1
+          }
+        }
+      }
+    },
+    {
+      "step": 5,
+      "kind": "decision",
+      "thought": "The neighborhood search returned no rooms (No lodging in Kyoto matched neighborhood=Gion, min_rating=4.7, max_nightly=$212. 3 hotels are in the catalog; none survived the filter.). I'll drop the neighborhood and accept a lower rating.",
+      "action": "tool",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "check_in": "2026-04-06",
+        "check_out": "2026-04-10",
+        "guests": 1,
+        "max_nightly": 212,
+        "min_rating": 3.5
+      }
+    },
+    {
+      "step": 5,
+      "kind": "observation",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "check_in": "2026-04-06",
+        "check_out": "2026-04-10",
+        "guests": 1,
+        "max_nightly": 212,
+        "min_rating": 3.5
+      },
+      "ok": true,
+      "result": {
+        "destination": "Kyoto",
+        "check_in": "2026-04-06",
+        "check_out": "2026-04-10",
+        "nights": 4,
+        "filters": {
+          "neighborhood": null,
+          "min_rating": 3.5,
+          "max_nightly": 212,
+          "guests": 1
+        },
+        "hotels": [
+          {
+            "id": "downtown-machiya-hotel",
+            "name": "Downtown Machiya Hotel",
+            "neighborhood": "Downtown",
+            "nightly_usd": 155,
+            "rating": 4.4,
+            "max_guests": 2,
+            "summary": "A machiya-style hotel between Kawaramachi and the market streets."
+          },
+          {
+            "id": "kyoto-station-inn",
+            "name": "Kyoto Station Inn",
+            "neighborhood": "Kyoto Station",
+            "nightly_usd": 92,
+            "rating": 3.9,
+            "max_guests": 2,
+            "summary": "Compact rooms a short walk from Kyoto Station, the subway, and the airport train."
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 6,
+      "kind": "decision",
+      "thought": "I'll look up activities that match the interests: temples, gardens, food.",
+      "action": "tool",
+      "tool": "attraction_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "kind": "observation",
+      "tool": "attraction_lookup",
+      "arguments": {
+        "destination": "Kyoto",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ]
+      },
+      "ok": true,
+      "result": {
+        "destination": "Kyoto",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ],
+        "activities": [
+          {
+            "id": "fushimi-inari",
+            "name": "Fushimi Inari Taisha",
+            "short_name": "Fushimi Inari",
+            "tags": [
+              "temples",
+              "sightseeing",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2.5,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "Walk the torii tunnels early, before the tour groups fill the mountain path."
+          },
+          {
+            "id": "kiyomizu-dera",
+            "name": "Kiyomizu-dera",
+            "short_name": "Kiyomizu-dera",
+            "tags": [
+              "temples",
+              "sightseeing"
+            ],
+            "cost_usd": 8,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down."
+          },
+          {
+            "id": "arashiyama",
+            "name": "Arashiyama bamboo grove and Tenryu-ji",
+            "short_name": "Arashiyama",
+            "tags": [
+              "gardens",
+              "temples"
+            ],
+            "cost_usd": 10,
+            "duration_hours": 3,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket."
+          },
+          {
+            "id": "philosophers-path",
+            "name": "Philosopher's Path",
+            "short_name": "Philosopher's Path",
+            "tags": [
+              "gardens",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open."
+          },
+          {
+            "id": "nishiki",
+            "name": "Nishiki Market tasting walk",
+            "short_name": "Nishiki Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 25,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls."
+          },
+          {
+            "id": "tea-ceremony",
+            "name": "Machikado tea ceremony",
+            "short_name": "Tea ceremony",
+            "tags": [
+              "food",
+              "culture"
+            ],
+            "cost_usd": 38,
+            "duration_hours": 1,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian."
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 7,
+      "kind": "decision",
+      "thought": "I have the forecast, a $1100 flight, 2 hotels, and 6 activities. I'll ask the day planner for a value itinerary at Downtown Machiya Hotel.",
+      "action": "tool",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Kyoto",
+        "origin": "New York (JFK)",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10",
+        "budget": 1950,
+        "travelers": 1,
+        "pace": "moderate",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ],
+        "dietary": "vegetarian",
+        "spending_mode": "value",
+        "flight": {
+          "id": "JFK-KIX-1-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "KIX",
+          "origin_city": "New York",
+          "destination_city": "Kyoto",
+          "depart_date": "2026-04-06",
+          "return_date": "2026-04-10",
+          "stops": 1,
+          "via": "ORD",
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 1100,
+          "total_usd": 1100,
+          "duration_hours": 19.5,
+          "transfer_note": "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus.",
+          "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "downtown-machiya-hotel",
+          "name": "Downtown Machiya Hotel",
+          "neighborhood": "Downtown",
+          "nightly_usd": 155,
+          "rating": 4.4,
+          "max_guests": 2,
+          "summary": "A machiya-style hotel between Kawaramachi and the market streets."
+        },
+        "activities": [
+          {
+            "id": "fushimi-inari",
+            "name": "Fushimi Inari Taisha",
+            "short_name": "Fushimi Inari",
+            "tags": [
+              "temples",
+              "sightseeing",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2.5,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "Walk the torii tunnels early, before the tour groups fill the mountain path."
+          },
+          {
+            "id": "kiyomizu-dera",
+            "name": "Kiyomizu-dera",
+            "short_name": "Kiyomizu-dera",
+            "tags": [
+              "temples",
+              "sightseeing"
+            ],
+            "cost_usd": 8,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down."
+          },
+          {
+            "id": "arashiyama",
+            "name": "Arashiyama bamboo grove and Tenryu-ji",
+            "short_name": "Arashiyama",
+            "tags": [
+              "gardens",
+              "temples"
+            ],
+            "cost_usd": 10,
+            "duration_hours": 3,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket."
+          },
+          {
+            "id": "philosophers-path",
+            "name": "Philosopher's Path",
+            "short_name": "Philosopher's Path",
+            "tags": [
+              "gardens",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open."
+          },
+          {
+            "id": "nishiki",
+            "name": "Nishiki Market tasting walk",
+            "short_name": "Nishiki Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 25,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls."
+          },
+          {
+            "id": "tea-ceremony",
+            "name": "Machikado tea ceremony",
+            "short_name": "Tea ceremony",
+            "tags": [
+              "food",
+              "culture"
+            ],
+            "cost_usd": 38,
+            "duration_hours": 1,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-04-06",
+            "weekday": "Monday",
+            "high_c": 16,
+            "low_c": 5,
+            "conditions": "rain",
+            "precip_probability": 75,
+            "indoor_preferred": true,
+            "summary": "Rain, high 16°C / low 5°C, 75% chance of precipitation"
+          },
+          {
+            "date": "2026-04-07",
+            "weekday": "Tuesday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-04-08",
+            "weekday": "Wednesday",
+            "high_c": 18,
+            "low_c": 7,
+            "conditions": "cloudy",
+            "precip_probability": 40,
+            "indoor_preferred": false,
+            "summary": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation"
+          },
+          {
+            "date": "2026-04-09",
+            "weekday": "Thursday",
+            "high_c": 19,
+            "low_c": 8,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation"
+          },
+          {
+            "date": "2026-04-10",
+            "weekday": "Friday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "kind": "observation",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Kyoto",
+        "origin": "New York (JFK)",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10",
+        "budget": 1950,
+        "travelers": 1,
+        "pace": "moderate",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ],
+        "dietary": "vegetarian",
+        "spending_mode": "value",
+        "flight": {
+          "id": "JFK-KIX-1-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "KIX",
+          "origin_city": "New York",
+          "destination_city": "Kyoto",
+          "depart_date": "2026-04-06",
+          "return_date": "2026-04-10",
+          "stops": 1,
+          "via": "ORD",
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 1100,
+          "total_usd": 1100,
+          "duration_hours": 19.5,
+          "transfer_note": "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus.",
+          "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "downtown-machiya-hotel",
+          "name": "Downtown Machiya Hotel",
+          "neighborhood": "Downtown",
+          "nightly_usd": 155,
+          "rating": 4.4,
+          "max_guests": 2,
+          "summary": "A machiya-style hotel between Kawaramachi and the market streets."
+        },
+        "activities": [
+          {
+            "id": "fushimi-inari",
+            "name": "Fushimi Inari Taisha",
+            "short_name": "Fushimi Inari",
+            "tags": [
+              "temples",
+              "sightseeing",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2.5,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "Walk the torii tunnels early, before the tour groups fill the mountain path."
+          },
+          {
+            "id": "kiyomizu-dera",
+            "name": "Kiyomizu-dera",
+            "short_name": "Kiyomizu-dera",
+            "tags": [
+              "temples",
+              "sightseeing"
+            ],
+            "cost_usd": 8,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down."
+          },
+          {
+            "id": "arashiyama",
+            "name": "Arashiyama bamboo grove and Tenryu-ji",
+            "short_name": "Arashiyama",
+            "tags": [
+              "gardens",
+              "temples"
+            ],
+            "cost_usd": 10,
+            "duration_hours": 3,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket."
+          },
+          {
+            "id": "philosophers-path",
+            "name": "Philosopher's Path",
+            "short_name": "Philosopher's Path",
+            "tags": [
+              "gardens",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open."
+          },
+          {
+            "id": "nishiki",
+            "name": "Nishiki Market tasting walk",
+            "short_name": "Nishiki Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 25,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls."
+          },
+          {
+            "id": "tea-ceremony",
+            "name": "Machikado tea ceremony",
+            "short_name": "Tea ceremony",
+            "tags": [
+              "food",
+              "culture"
+            ],
+            "cost_usd": 38,
+            "duration_hours": 1,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-04-06",
+            "weekday": "Monday",
+            "high_c": 16,
+            "low_c": 5,
+            "conditions": "rain",
+            "precip_probability": 75,
+            "indoor_preferred": true,
+            "summary": "Rain, high 16°C / low 5°C, 75% chance of precipitation"
+          },
+          {
+            "date": "2026-04-07",
+            "weekday": "Tuesday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-04-08",
+            "weekday": "Wednesday",
+            "high_c": 18,
+            "low_c": 7,
+            "conditions": "cloudy",
+            "precip_probability": 40,
+            "indoor_preferred": false,
+            "summary": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation"
+          },
+          {
+            "date": "2026-04-09",
+            "weekday": "Thursday",
+            "high_c": 19,
+            "low_c": 8,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation"
+          },
+          {
+            "date": "2026-04-10",
+            "weekday": "Friday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "itinerary": {
+          "destination": "Kyoto",
+          "origin": "New York (JFK)",
+          "start_date": "2026-04-06",
+          "end_date": "2026-04-10",
+          "travelers": 1,
+          "pace": "moderate",
+          "interests": [
+            "temples",
+            "gardens",
+            "food"
+          ],
+          "dietary": "vegetarian",
+          "spending_mode": "value",
+          "summary": "5 days in Kyoto using the higher-rated room comes to $2086, which is $136 over the $1950 budget.",
+          "flight": {
+            "id": "JFK-KIX-1-economy",
+            "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+            "origin_airport": "JFK",
+            "destination_airport": "KIX",
+            "stops": 1,
+            "cabin": "economy",
+            "total_usd": 1100,
+            "price_per_person_usd": 1100
+          },
+          "lodging": {
+            "id": "downtown-machiya-hotel",
+            "name": "Downtown Machiya Hotel",
+            "neighborhood": "Downtown",
+            "nightly_usd": 155,
+            "nights": 4,
+            "rooms": 1,
+            "rating": 4.4,
+            "total_usd": 620
+          },
+          "days": [
+            {
+              "date": "2026-04-06",
+              "weekday": "Monday",
+              "title": "Arrive and see Tea ceremony",
+              "weather": "Rain, high 16°C / low 5°C, 75% chance of precipitation",
+              "note": "Rain is likely, so indoor stops are scheduled first.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "15:00",
+                  "kind": "transit",
+                  "name": "Arrive at KIX and transfer to Kyoto",
+                  "notes": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s). Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus. The round-trip fare is counted on this line.",
+                  "cost_usd": 1100
+                },
+                {
+                  "time": "16:30",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Day pass and short rides, $15. The airport transfer is covered by this allowance.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "17:00",
+                  "kind": "lodging",
+                  "name": "Check in at Downtown Machiya Hotel",
+                  "notes": "1 room at $155 per night. A machiya-style hotel between Kawaramachi and the market streets.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "18:00",
+                  "kind": "activity",
+                  "name": "Machikado tea ceremony",
+                  "notes": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian. About 1 hours.",
+                  "cost_usd": 38
+                },
+                {
+                  "time": "19:30",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:00",
+                  "kind": "lodging",
+                  "name": "Stay at Downtown Machiya Hotel",
+                  "notes": "1 room at $155 per night. A machiya-style hotel between Kawaramachi and the market streets.",
+                  "cost_usd": 155
+                }
+              ],
+              "day_cost_usd": 1350
+            },
+            {
+              "date": "2026-04-07",
+              "weekday": "Tuesday",
+              "title": "Arashiyama and Fushimi Inari",
+              "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "09:30",
+                  "kind": "activity",
+                  "name": "Arashiyama bamboo grove and Tenryu-ji",
+                  "notes": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket. About 3 hours.",
+                  "cost_usd": 10
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Fushimi Inari Taisha",
+                  "notes": "Walk the torii tunnels early, before the tour groups fill the mountain path. About 2.5 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Downtown Machiya Hotel",
+                  "notes": "1 room at $155 per night. A machiya-style hotel between Kawaramachi and the market streets.",
+                  "cost_usd": 155
+                }
+              ],
+              "day_cost_usd": 222
+            },
+            {
+              "date": "2026-04-08",
+              "weekday": "Wednesday",
+              "title": "Nishiki Market and Kiyomizu-dera",
+              "weather": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "09:30",
+                  "kind": "activity",
+                  "name": "Nishiki Market tasting walk",
+                  "notes": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls. About 1.5 hours.",
+                  "cost_usd": 25
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Kiyomizu-dera",
+                  "notes": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down. About 2 hours.",
+                  "cost_usd": 8
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Downtown Machiya Hotel",
+                  "notes": "1 room at $155 per night. A machiya-style hotel between Kawaramachi and the market streets.",
+                  "cost_usd": 155
+                }
+              ],
+              "day_cost_usd": 245
+            },
+            {
+              "date": "2026-04-09",
+              "weekday": "Thursday",
+              "title": "Philosopher's Path",
+              "weather": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Philosopher's Path",
+                  "notes": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open. About 2 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "16:15",
+                  "kind": "free",
+                  "name": "Open time in Kyoto",
+                  "notes": "Unscheduled time in the neighborhood.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Downtown Machiya Hotel",
+                  "notes": "1 room at $155 per night. A machiya-style hotel between Kawaramachi and the market streets.",
+                  "cost_usd": 155
+                }
+              ],
+              "day_cost_usd": 212
+            },
+            {
+              "date": "2026-04-10",
+              "weekday": "Friday",
+              "title": "Departure day",
+              "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:15",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Morning rides and the ride toward the airport, $15.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "09:00",
+                  "kind": "free",
+                  "name": "Open time in Kyoto",
+                  "notes": "Unscheduled time in the neighborhood.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "11:00",
+                  "kind": "lodging",
+                  "name": "Check out of Downtown Machiya Hotel",
+                  "notes": "A machiya-style hotel between Kawaramachi and the market streets.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "12:30",
+                  "kind": "transit",
+                  "name": "Transfer to KIX and fly to JFK",
+                  "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "17:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet. Counted on the travel day, before boarding.",
+                  "cost_usd": 16
+                }
+              ],
+              "day_cost_usd": 57
+            }
+          ],
+          "budget": {
+            "currency": "USD",
+            "limit": 1950,
+            "flights": 1100,
+            "lodging": 620,
+            "activities": 81,
+            "food": 210,
+            "local_transport": 75,
+            "total": 2086,
+            "remaining": -136,
+            "within_budget": false
+          },
+          "assumptions": [
+            "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+            "The budget is the whole-party total in US dollars.",
+            "The party is 1 traveler in 1 room.",
+            "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+            "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus."
+          ]
+        },
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 8,
+      "kind": "decision",
+      "thought": "The value plan totals $2086, which is $136 over the $1950 budget. I'll replan in economy mode at Kyoto Station Inn ($92 per night) instead of Downtown Machiya Hotel.",
+      "action": "tool",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Kyoto",
+        "origin": "New York (JFK)",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10",
+        "budget": 1950,
+        "travelers": 1,
+        "pace": "moderate",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ],
+        "dietary": "vegetarian",
+        "spending_mode": "economy",
+        "flight": {
+          "id": "JFK-KIX-1-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "KIX",
+          "origin_city": "New York",
+          "destination_city": "Kyoto",
+          "depart_date": "2026-04-06",
+          "return_date": "2026-04-10",
+          "stops": 1,
+          "via": "ORD",
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 1100,
+          "total_usd": 1100,
+          "duration_hours": 19.5,
+          "transfer_note": "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus.",
+          "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "kyoto-station-inn",
+          "name": "Kyoto Station Inn",
+          "neighborhood": "Kyoto Station",
+          "nightly_usd": 92,
+          "rating": 3.9,
+          "max_guests": 2,
+          "summary": "Compact rooms a short walk from Kyoto Station, the subway, and the airport train."
+        },
+        "activities": [
+          {
+            "id": "fushimi-inari",
+            "name": "Fushimi Inari Taisha",
+            "short_name": "Fushimi Inari",
+            "tags": [
+              "temples",
+              "sightseeing",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2.5,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "Walk the torii tunnels early, before the tour groups fill the mountain path."
+          },
+          {
+            "id": "kiyomizu-dera",
+            "name": "Kiyomizu-dera",
+            "short_name": "Kiyomizu-dera",
+            "tags": [
+              "temples",
+              "sightseeing"
+            ],
+            "cost_usd": 8,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down."
+          },
+          {
+            "id": "arashiyama",
+            "name": "Arashiyama bamboo grove and Tenryu-ji",
+            "short_name": "Arashiyama",
+            "tags": [
+              "gardens",
+              "temples"
+            ],
+            "cost_usd": 10,
+            "duration_hours": 3,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket."
+          },
+          {
+            "id": "philosophers-path",
+            "name": "Philosopher's Path",
+            "short_name": "Philosopher's Path",
+            "tags": [
+              "gardens",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open."
+          },
+          {
+            "id": "nishiki",
+            "name": "Nishiki Market tasting walk",
+            "short_name": "Nishiki Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 25,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls."
+          },
+          {
+            "id": "tea-ceremony",
+            "name": "Machikado tea ceremony",
+            "short_name": "Tea ceremony",
+            "tags": [
+              "food",
+              "culture"
+            ],
+            "cost_usd": 38,
+            "duration_hours": 1,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-04-06",
+            "weekday": "Monday",
+            "high_c": 16,
+            "low_c": 5,
+            "conditions": "rain",
+            "precip_probability": 75,
+            "indoor_preferred": true,
+            "summary": "Rain, high 16°C / low 5°C, 75% chance of precipitation"
+          },
+          {
+            "date": "2026-04-07",
+            "weekday": "Tuesday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-04-08",
+            "weekday": "Wednesday",
+            "high_c": 18,
+            "low_c": 7,
+            "conditions": "cloudy",
+            "precip_probability": 40,
+            "indoor_preferred": false,
+            "summary": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation"
+          },
+          {
+            "date": "2026-04-09",
+            "weekday": "Thursday",
+            "high_c": 19,
+            "low_c": 8,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation"
+          },
+          {
+            "date": "2026-04-10",
+            "weekday": "Friday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "kind": "observation",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Kyoto",
+        "origin": "New York (JFK)",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10",
+        "budget": 1950,
+        "travelers": 1,
+        "pace": "moderate",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ],
+        "dietary": "vegetarian",
+        "spending_mode": "economy",
+        "flight": {
+          "id": "JFK-KIX-1-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "KIX",
+          "origin_city": "New York",
+          "destination_city": "Kyoto",
+          "depart_date": "2026-04-06",
+          "return_date": "2026-04-10",
+          "stops": 1,
+          "via": "ORD",
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 1100,
+          "total_usd": 1100,
+          "duration_hours": 19.5,
+          "transfer_note": "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus.",
+          "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "kyoto-station-inn",
+          "name": "Kyoto Station Inn",
+          "neighborhood": "Kyoto Station",
+          "nightly_usd": 92,
+          "rating": 3.9,
+          "max_guests": 2,
+          "summary": "Compact rooms a short walk from Kyoto Station, the subway, and the airport train."
+        },
+        "activities": [
+          {
+            "id": "fushimi-inari",
+            "name": "Fushimi Inari Taisha",
+            "short_name": "Fushimi Inari",
+            "tags": [
+              "temples",
+              "sightseeing",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2.5,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "Walk the torii tunnels early, before the tour groups fill the mountain path."
+          },
+          {
+            "id": "kiyomizu-dera",
+            "name": "Kiyomizu-dera",
+            "short_name": "Kiyomizu-dera",
+            "tags": [
+              "temples",
+              "sightseeing"
+            ],
+            "cost_usd": 8,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down."
+          },
+          {
+            "id": "arashiyama",
+            "name": "Arashiyama bamboo grove and Tenryu-ji",
+            "short_name": "Arashiyama",
+            "tags": [
+              "gardens",
+              "temples"
+            ],
+            "cost_usd": 10,
+            "duration_hours": 3,
+            "indoor": false,
+            "slot": "morning",
+            "highlight": true,
+            "blurb": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket."
+          },
+          {
+            "id": "philosophers-path",
+            "name": "Philosopher's Path",
+            "short_name": "Philosopher's Path",
+            "tags": [
+              "gardens",
+              "walking"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open."
+          },
+          {
+            "id": "nishiki",
+            "name": "Nishiki Market tasting walk",
+            "short_name": "Nishiki Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 25,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls."
+          },
+          {
+            "id": "tea-ceremony",
+            "name": "Machikado tea ceremony",
+            "short_name": "Tea ceremony",
+            "tags": [
+              "food",
+              "culture"
+            ],
+            "cost_usd": 38,
+            "duration_hours": 1,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-04-06",
+            "weekday": "Monday",
+            "high_c": 16,
+            "low_c": 5,
+            "conditions": "rain",
+            "precip_probability": 75,
+            "indoor_preferred": true,
+            "summary": "Rain, high 16°C / low 5°C, 75% chance of precipitation"
+          },
+          {
+            "date": "2026-04-07",
+            "weekday": "Tuesday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-04-08",
+            "weekday": "Wednesday",
+            "high_c": 18,
+            "low_c": 7,
+            "conditions": "cloudy",
+            "precip_probability": 40,
+            "indoor_preferred": false,
+            "summary": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation"
+          },
+          {
+            "date": "2026-04-09",
+            "weekday": "Thursday",
+            "high_c": 19,
+            "low_c": 8,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation"
+          },
+          {
+            "date": "2026-04-10",
+            "weekday": "Friday",
+            "high_c": 21,
+            "low_c": 10,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 21°C / low 10°C, 10% chance of precipitation"
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "itinerary": {
+          "destination": "Kyoto",
+          "origin": "New York (JFK)",
+          "start_date": "2026-04-06",
+          "end_date": "2026-04-10",
+          "travelers": 1,
+          "pace": "moderate",
+          "interests": [
+            "temples",
+            "gardens",
+            "food"
+          ],
+          "dietary": "vegetarian",
+          "spending_mode": "economy",
+          "summary": "5 days in Kyoto from New York (JFK), 2026-04-06 to 2026-04-10, at a moderate pace for 1 traveler. Stay at Kyoto Station Inn in Kyoto Station (4 nights, 1 room). The plan comes to $1834 of the $1950 budget, with $116 left.",
+          "flight": {
+            "id": "JFK-KIX-1-economy",
+            "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+            "origin_airport": "JFK",
+            "destination_airport": "KIX",
+            "stops": 1,
+            "cabin": "economy",
+            "total_usd": 1100,
+            "price_per_person_usd": 1100
+          },
+          "lodging": {
+            "id": "kyoto-station-inn",
+            "name": "Kyoto Station Inn",
+            "neighborhood": "Kyoto Station",
+            "nightly_usd": 92,
+            "nights": 4,
+            "rooms": 1,
+            "rating": 3.9,
+            "total_usd": 368
+          },
+          "days": [
+            {
+              "date": "2026-04-06",
+              "weekday": "Monday",
+              "title": "Arrive and see Nishiki Market",
+              "weather": "Rain, high 16°C / low 5°C, 75% chance of precipitation",
+              "note": "Rain is likely, so indoor stops are scheduled first.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "15:00",
+                  "kind": "transit",
+                  "name": "Arrive at KIX and transfer to Kyoto",
+                  "notes": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s). Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus. The round-trip fare is counted on this line.",
+                  "cost_usd": 1100
+                },
+                {
+                  "time": "16:30",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Day pass and short rides, $15. The airport transfer is covered by this allowance.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "17:00",
+                  "kind": "lodging",
+                  "name": "Check in at Kyoto Station Inn",
+                  "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "18:00",
+                  "kind": "activity",
+                  "name": "Nishiki Market tasting walk",
+                  "notes": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls. About 1.5 hours.",
+                  "cost_usd": 25
+                },
+                {
+                  "time": "19:30",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:00",
+                  "kind": "lodging",
+                  "name": "Stay at Kyoto Station Inn",
+                  "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                  "cost_usd": 92
+                }
+              ],
+              "day_cost_usd": 1274
+            },
+            {
+              "date": "2026-04-07",
+              "weekday": "Tuesday",
+              "title": "Fushimi Inari and Arashiyama",
+              "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "09:30",
+                  "kind": "activity",
+                  "name": "Fushimi Inari Taisha",
+                  "notes": "Walk the torii tunnels early, before the tour groups fill the mountain path. About 2.5 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Arashiyama bamboo grove and Tenryu-ji",
+                  "notes": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket. About 3 hours.",
+                  "cost_usd": 10
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Kyoto Station Inn",
+                  "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                  "cost_usd": 92
+                }
+              ],
+              "day_cost_usd": 159
+            },
+            {
+              "date": "2026-04-08",
+              "weekday": "Wednesday",
+              "title": "Kiyomizu-dera and Philosopher's Path",
+              "weather": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "09:30",
+                  "kind": "activity",
+                  "name": "Kiyomizu-dera",
+                  "notes": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down. About 2 hours.",
+                  "cost_usd": 8
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Philosopher's Path",
+                  "notes": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open. About 2 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Kyoto Station Inn",
+                  "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                  "cost_usd": 92
+                }
+              ],
+              "day_cost_usd": 157
+            },
+            {
+              "date": "2026-04-09",
+              "weekday": "Thursday",
+              "title": "Tea ceremony",
+              "weather": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Machikado tea ceremony",
+                  "notes": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian. About 1 hours.",
+                  "cost_usd": 38
+                },
+                {
+                  "time": "16:15",
+                  "kind": "free",
+                  "name": "Open time in Kyoto",
+                  "notes": "Unscheduled time in the neighborhood.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Kyoto Station Inn",
+                  "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                  "cost_usd": 92
+                }
+              ],
+              "day_cost_usd": 187
+            },
+            {
+              "date": "2026-04-10",
+              "weekday": "Friday",
+              "title": "Departure day",
+              "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Tofu and miso breakfast",
+                  "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                  "cost_usd": 11
+                },
+                {
+                  "time": "08:15",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Morning rides and the ride toward the airport, $15.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "09:00",
+                  "kind": "free",
+                  "name": "Open time in Kyoto",
+                  "notes": "Unscheduled time in the neighborhood.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "11:00",
+                  "kind": "lodging",
+                  "name": "Check out of Kyoto Station Inn",
+                  "notes": "Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Vegetable soba lunch",
+                  "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                  "cost_usd": 15
+                },
+                {
+                  "time": "12:30",
+                  "kind": "transit",
+                  "name": "Transfer to KIX and fly to JFK",
+                  "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "17:00",
+                  "kind": "meal",
+                  "name": "Vegetable dinner",
+                  "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet. Counted on the travel day, before boarding.",
+                  "cost_usd": 16
+                }
+              ],
+              "day_cost_usd": 57
+            }
+          ],
+          "budget": {
+            "currency": "USD",
+            "limit": 1950,
+            "flights": 1100,
+            "lodging": 368,
+            "activities": 81,
+            "food": 210,
+            "local_transport": 75,
+            "total": 1834,
+            "remaining": 116,
+            "within_budget": true
+          },
+          "assumptions": [
+            "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+            "The budget is the whole-party total in US dollars.",
+            "The party is 1 traveler in 1 room.",
+            "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+            "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus."
+          ]
+        },
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 9,
+      "kind": "decision",
+      "thought": "The economy plan is $1834 of the $1950 budget, with $116 left. I'll stop and submit it.",
+      "action": "finish",
+      "itinerary": {
+        "destination": "Kyoto",
+        "origin": "New York (JFK)",
+        "start_date": "2026-04-06",
+        "end_date": "2026-04-10",
+        "travelers": 1,
+        "pace": "moderate",
+        "interests": [
+          "temples",
+          "gardens",
+          "food"
+        ],
+        "dietary": "vegetarian",
+        "spending_mode": "economy",
+        "summary": "5 days in Kyoto from New York (JFK), 2026-04-06 to 2026-04-10, at a moderate pace for 1 traveler. Stay at Kyoto Station Inn in Kyoto Station (4 nights, 1 room). The plan comes to $1834 of the $1950 budget, with $116 left.",
+        "flight": {
+          "id": "JFK-KIX-1-economy",
+          "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+          "origin_airport": "JFK",
+          "destination_airport": "KIX",
+          "stops": 1,
+          "cabin": "economy",
+          "total_usd": 1100,
+          "price_per_person_usd": 1100
+        },
+        "lodging": {
+          "id": "kyoto-station-inn",
+          "name": "Kyoto Station Inn",
+          "neighborhood": "Kyoto Station",
+          "nightly_usd": 92,
+          "nights": 4,
+          "rooms": 1,
+          "rating": 3.9,
+          "total_usd": 368
+        },
+        "days": [
+          {
+            "date": "2026-04-06",
+            "weekday": "Monday",
+            "title": "Arrive and see Nishiki Market",
+            "weather": "Rain, high 16°C / low 5°C, 75% chance of precipitation",
+            "note": "Rain is likely, so indoor stops are scheduled first.",
+            "blocks": [
+              {
+                "time": "07:30",
+                "kind": "meal",
+                "name": "Tofu and miso breakfast",
+                "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                "cost_usd": 11
+              },
+              {
+                "time": "11:30",
+                "kind": "meal",
+                "name": "Vegetable soba lunch",
+                "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                "cost_usd": 15
+              },
+              {
+                "time": "15:00",
+                "kind": "transit",
+                "name": "Arrive at KIX and transfer to Kyoto",
+                "notes": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s). Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus. The round-trip fare is counted on this line.",
+                "cost_usd": 1100
+              },
+              {
+                "time": "16:30",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Day pass and short rides, $15. The airport transfer is covered by this allowance.",
+                "cost_usd": 15
+              },
+              {
+                "time": "17:00",
+                "kind": "lodging",
+                "name": "Check in at Kyoto Station Inn",
+                "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                "cost_usd": 0
+              },
+              {
+                "time": "18:00",
+                "kind": "activity",
+                "name": "Nishiki Market tasting walk",
+                "notes": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls. About 1.5 hours.",
+                "cost_usd": 25
+              },
+              {
+                "time": "19:30",
+                "kind": "meal",
+                "name": "Vegetable dinner",
+                "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                "cost_usd": 16
+              },
+              {
+                "time": "21:00",
+                "kind": "lodging",
+                "name": "Stay at Kyoto Station Inn",
+                "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                "cost_usd": 92
+              }
+            ],
+            "day_cost_usd": 1274
+          },
+          {
+            "date": "2026-04-07",
+            "weekday": "Tuesday",
+            "title": "Fushimi Inari and Arashiyama",
+            "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "08:00",
+                "kind": "meal",
+                "name": "Tofu and miso breakfast",
+                "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                "cost_usd": 11
+              },
+              {
+                "time": "08:40",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                "cost_usd": 15
+              },
+              {
+                "time": "09:30",
+                "kind": "activity",
+                "name": "Fushimi Inari Taisha",
+                "notes": "Walk the torii tunnels early, before the tour groups fill the mountain path. About 2.5 hours.",
+                "cost_usd": 0
+              },
+              {
+                "time": "12:30",
+                "kind": "meal",
+                "name": "Vegetable soba lunch",
+                "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                "cost_usd": 15
+              },
+              {
+                "time": "14:30",
+                "kind": "activity",
+                "name": "Arashiyama bamboo grove and Tenryu-ji",
+                "notes": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket. About 3 hours.",
+                "cost_usd": 10
+              },
+              {
+                "time": "19:00",
+                "kind": "meal",
+                "name": "Vegetable dinner",
+                "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                "cost_usd": 16
+              },
+              {
+                "time": "21:30",
+                "kind": "lodging",
+                "name": "Stay at Kyoto Station Inn",
+                "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                "cost_usd": 92
+              }
+            ],
+            "day_cost_usd": 159
+          },
+          {
+            "date": "2026-04-08",
+            "weekday": "Wednesday",
+            "title": "Kiyomizu-dera and Philosopher's Path",
+            "weather": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "08:00",
+                "kind": "meal",
+                "name": "Tofu and miso breakfast",
+                "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                "cost_usd": 11
+              },
+              {
+                "time": "08:40",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                "cost_usd": 15
+              },
+              {
+                "time": "09:30",
+                "kind": "activity",
+                "name": "Kiyomizu-dera",
+                "notes": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down. About 2 hours.",
+                "cost_usd": 8
+              },
+              {
+                "time": "12:30",
+                "kind": "meal",
+                "name": "Vegetable soba lunch",
+                "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                "cost_usd": 15
+              },
+              {
+                "time": "14:30",
+                "kind": "activity",
+                "name": "Philosopher's Path",
+                "notes": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open. About 2 hours.",
+                "cost_usd": 0
+              },
+              {
+                "time": "19:00",
+                "kind": "meal",
+                "name": "Vegetable dinner",
+                "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                "cost_usd": 16
+              },
+              {
+                "time": "21:30",
+                "kind": "lodging",
+                "name": "Stay at Kyoto Station Inn",
+                "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                "cost_usd": 92
+              }
+            ],
+            "day_cost_usd": 157
+          },
+          {
+            "date": "2026-04-09",
+            "weekday": "Thursday",
+            "title": "Tea ceremony",
+            "weather": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "08:00",
+                "kind": "meal",
+                "name": "Tofu and miso breakfast",
+                "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                "cost_usd": 11
+              },
+              {
+                "time": "08:40",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+                "cost_usd": 15
+              },
+              {
+                "time": "12:30",
+                "kind": "meal",
+                "name": "Vegetable soba lunch",
+                "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                "cost_usd": 15
+              },
+              {
+                "time": "14:30",
+                "kind": "activity",
+                "name": "Machikado tea ceremony",
+                "notes": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian. About 1 hours.",
+                "cost_usd": 38
+              },
+              {
+                "time": "16:15",
+                "kind": "free",
+                "name": "Open time in Kyoto",
+                "notes": "Unscheduled time in the neighborhood.",
+                "cost_usd": 0
+              },
+              {
+                "time": "19:00",
+                "kind": "meal",
+                "name": "Vegetable dinner",
+                "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+                "cost_usd": 16
+              },
+              {
+                "time": "21:30",
+                "kind": "lodging",
+                "name": "Stay at Kyoto Station Inn",
+                "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                "cost_usd": 92
+              }
+            ],
+            "day_cost_usd": 187
+          },
+          {
+            "date": "2026-04-10",
+            "weekday": "Friday",
+            "title": "Departure day",
+            "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "07:30",
+                "kind": "meal",
+                "name": "Tofu and miso breakfast",
+                "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+                "cost_usd": 11
+              },
+              {
+                "time": "08:15",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Morning rides and the ride toward the airport, $15.",
+                "cost_usd": 15
+              },
+              {
+                "time": "09:00",
+                "kind": "free",
+                "name": "Open time in Kyoto",
+                "notes": "Unscheduled time in the neighborhood.",
+                "cost_usd": 0
+              },
+              {
+                "time": "11:00",
+                "kind": "lodging",
+                "name": "Check out of Kyoto Station Inn",
+                "notes": "Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+                "cost_usd": 0
+              },
+              {
+                "time": "11:30",
+                "kind": "meal",
+                "name": "Vegetable soba lunch",
+                "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+                "cost_usd": 15
+              },
+              {
+                "time": "12:30",
+                "kind": "transit",
+                "name": "Transfer to KIX and fly to JFK",
+                "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+                "cost_usd": 0
+              },
+              {
+                "time": "17:00",
+                "kind": "meal",
+                "name": "Vegetable dinner",
+                "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet. Counted on the travel day, before boarding.",
+                "cost_usd": 16
+              }
+            ],
+            "day_cost_usd": 57
+          }
+        ],
+        "budget": {
+          "currency": "USD",
+          "limit": 1950,
+          "flights": 1100,
+          "lodging": 368,
+          "activities": 81,
+          "food": 210,
+          "local_transport": 75,
+          "total": 1834,
+          "remaining": 116,
+          "within_budget": true
+        },
+        "assumptions": [
+          "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+          "The budget is the whole-party total in US dollars.",
+          "The party is 1 traveler in 1 room.",
+          "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+          "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus."
+        ]
+      }
+    }
+  ],
+  "result": {
+    "status": "success",
+    "itinerary": {
+      "destination": "Kyoto",
+      "origin": "New York (JFK)",
+      "start_date": "2026-04-06",
+      "end_date": "2026-04-10",
+      "travelers": 1,
+      "pace": "moderate",
+      "interests": [
+        "temples",
+        "gardens",
+        "food"
+      ],
+      "dietary": "vegetarian",
+      "spending_mode": "economy",
+      "summary": "5 days in Kyoto from New York (JFK), 2026-04-06 to 2026-04-10, at a moderate pace for 1 traveler. Stay at Kyoto Station Inn in Kyoto Station (4 nights, 1 room). The plan comes to $1834 of the $1950 budget, with $116 left.",
+      "flight": {
+        "id": "JFK-KIX-1-economy",
+        "summary": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s)",
+        "origin_airport": "JFK",
+        "destination_airport": "KIX",
+        "stops": 1,
+        "cabin": "economy",
+        "total_usd": 1100,
+        "price_per_person_usd": 1100
+      },
+      "lodging": {
+        "id": "kyoto-station-inn",
+        "name": "Kyoto Station Inn",
+        "neighborhood": "Kyoto Station",
+        "nightly_usd": 92,
+        "nights": 4,
+        "rooms": 1,
+        "rating": 3.9,
+        "total_usd": 368
+      },
+      "days": [
+        {
+          "date": "2026-04-06",
+          "weekday": "Monday",
+          "title": "Arrive and see Nishiki Market",
+          "weather": "Rain, high 16°C / low 5°C, 75% chance of precipitation",
+          "note": "Rain is likely, so indoor stops are scheduled first.",
+          "blocks": [
+            {
+              "time": "07:30",
+              "kind": "meal",
+              "name": "Tofu and miso breakfast",
+              "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+              "cost_usd": 11
+            },
+            {
+              "time": "11:30",
+              "kind": "meal",
+              "name": "Vegetable soba lunch",
+              "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+              "cost_usd": 15
+            },
+            {
+              "time": "15:00",
+              "kind": "transit",
+              "name": "Arrive at KIX and transfer to Kyoto",
+              "notes": "JFK → ORD → KIX, economy, 19.5 hours outbound, 1 stop(s). Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus. The round-trip fare is counted on this line.",
+              "cost_usd": 1100
+            },
+            {
+              "time": "16:30",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Day pass and short rides, $15. The airport transfer is covered by this allowance.",
+              "cost_usd": 15
+            },
+            {
+              "time": "17:00",
+              "kind": "lodging",
+              "name": "Check in at Kyoto Station Inn",
+              "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+              "cost_usd": 0
+            },
+            {
+              "time": "18:00",
+              "kind": "activity",
+              "name": "Nishiki Market tasting walk",
+              "notes": "Pick vegetable tamagoyaki, tofu sweets, and pickled greens. Skip the seafood stalls. About 1.5 hours.",
+              "cost_usd": 25
+            },
+            {
+              "time": "19:30",
+              "kind": "meal",
+              "name": "Vegetable dinner",
+              "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+              "cost_usd": 16
+            },
+            {
+              "time": "21:00",
+              "kind": "lodging",
+              "name": "Stay at Kyoto Station Inn",
+              "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+              "cost_usd": 92
+            }
+          ],
+          "day_cost_usd": 1274
+        },
+        {
+          "date": "2026-04-07",
+          "weekday": "Tuesday",
+          "title": "Fushimi Inari and Arashiyama",
+          "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "08:00",
+              "kind": "meal",
+              "name": "Tofu and miso breakfast",
+              "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+              "cost_usd": 11
+            },
+            {
+              "time": "08:40",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+              "cost_usd": 15
+            },
+            {
+              "time": "09:30",
+              "kind": "activity",
+              "name": "Fushimi Inari Taisha",
+              "notes": "Walk the torii tunnels early, before the tour groups fill the mountain path. About 2.5 hours.",
+              "cost_usd": 0
+            },
+            {
+              "time": "12:30",
+              "kind": "meal",
+              "name": "Vegetable soba lunch",
+              "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+              "cost_usd": 15
+            },
+            {
+              "time": "14:30",
+              "kind": "activity",
+              "name": "Arashiyama bamboo grove and Tenryu-ji",
+              "notes": "The bamboo grove is free; Tenryu-ji's garden is the part with a ticket. About 3 hours.",
+              "cost_usd": 10
+            },
+            {
+              "time": "19:00",
+              "kind": "meal",
+              "name": "Vegetable dinner",
+              "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+              "cost_usd": 16
+            },
+            {
+              "time": "21:30",
+              "kind": "lodging",
+              "name": "Stay at Kyoto Station Inn",
+              "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+              "cost_usd": 92
+            }
+          ],
+          "day_cost_usd": 159
+        },
+        {
+          "date": "2026-04-08",
+          "weekday": "Wednesday",
+          "title": "Kiyomizu-dera and Philosopher's Path",
+          "weather": "Cloudy, high 18°C / low 7°C, 40% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "08:00",
+              "kind": "meal",
+              "name": "Tofu and miso breakfast",
+              "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+              "cost_usd": 11
+            },
+            {
+              "time": "08:40",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+              "cost_usd": 15
+            },
+            {
+              "time": "09:30",
+              "kind": "activity",
+              "name": "Kiyomizu-dera",
+              "notes": "The wooden stage looks over the eastern hills. The lanes below are worth the walk down. About 2 hours.",
+              "cost_usd": 8
+            },
+            {
+              "time": "12:30",
+              "kind": "meal",
+              "name": "Vegetable soba lunch",
+              "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+              "cost_usd": 15
+            },
+            {
+              "time": "14:30",
+              "kind": "activity",
+              "name": "Philosopher's Path",
+              "notes": "A canal-side walk between Ginkaku-ji and Nanzen-ji. Stop whenever a side temple looks open. About 2 hours.",
+              "cost_usd": 0
+            },
+            {
+              "time": "19:00",
+              "kind": "meal",
+              "name": "Vegetable dinner",
+              "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+              "cost_usd": 16
+            },
+            {
+              "time": "21:30",
+              "kind": "lodging",
+              "name": "Stay at Kyoto Station Inn",
+              "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+              "cost_usd": 92
+            }
+          ],
+          "day_cost_usd": 157
+        },
+        {
+          "date": "2026-04-09",
+          "weekday": "Thursday",
+          "title": "Tea ceremony",
+          "weather": "Partly cloudy, high 19°C / low 8°C, 25% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "08:00",
+              "kind": "meal",
+              "name": "Tofu and miso breakfast",
+              "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+              "cost_usd": 11
+            },
+            {
+              "time": "08:40",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Bus, subway, or a short taxi, $15 set aside for the day.",
+              "cost_usd": 15
+            },
+            {
+              "time": "12:30",
+              "kind": "meal",
+              "name": "Vegetable soba lunch",
+              "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+              "cost_usd": 15
+            },
+            {
+              "time": "14:30",
+              "kind": "activity",
+              "name": "Machikado tea ceremony",
+              "notes": "A one-hour whisked-tea sitting with a sweet. The sweet is bean paste, so it stays vegetarian. About 1 hours.",
+              "cost_usd": 38
+            },
+            {
+              "time": "16:15",
+              "kind": "free",
+              "name": "Open time in Kyoto",
+              "notes": "Unscheduled time in the neighborhood.",
+              "cost_usd": 0
+            },
+            {
+              "time": "19:00",
+              "kind": "meal",
+              "name": "Vegetable dinner",
+              "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet.",
+              "cost_usd": 16
+            },
+            {
+              "time": "21:30",
+              "kind": "lodging",
+              "name": "Stay at Kyoto Station Inn",
+              "notes": "1 room at $92 per night. Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+              "cost_usd": 92
+            }
+          ],
+          "day_cost_usd": 187
+        },
+        {
+          "date": "2026-04-10",
+          "weekday": "Friday",
+          "title": "Departure day",
+          "weather": "Sunny, high 21°C / low 10°C, 10% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "07:30",
+              "kind": "meal",
+              "name": "Tofu and miso breakfast",
+              "notes": "Rice, tofu, pickles, and miso. Fits a vegetarian diet.",
+              "cost_usd": 11
+            },
+            {
+              "time": "08:15",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Morning rides and the ride toward the airport, $15.",
+              "cost_usd": 15
+            },
+            {
+              "time": "09:00",
+              "kind": "free",
+              "name": "Open time in Kyoto",
+              "notes": "Unscheduled time in the neighborhood.",
+              "cost_usd": 0
+            },
+            {
+              "time": "11:00",
+              "kind": "lodging",
+              "name": "Check out of Kyoto Station Inn",
+              "notes": "Compact rooms a short walk from Kyoto Station, the subway, and the airport train.",
+              "cost_usd": 0
+            },
+            {
+              "time": "11:30",
+              "kind": "meal",
+              "name": "Vegetable soba lunch",
+              "notes": "Buckwheat noodles and greens. Fits a vegetarian diet.",
+              "cost_usd": 15
+            },
+            {
+              "time": "12:30",
+              "kind": "transit",
+              "name": "Transfer to KIX and fly to JFK",
+              "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+              "cost_usd": 0
+            },
+            {
+              "time": "17:00",
+              "kind": "meal",
+              "name": "Vegetable dinner",
+              "notes": "Shojin-ryori style set, no meat or fish. Fits a vegetarian diet. Counted on the travel day, before boarding.",
+              "cost_usd": 16
+            }
+          ],
+          "day_cost_usd": 57
+        }
+      ],
+      "budget": {
+        "currency": "USD",
+        "limit": 1950,
+        "flights": 1100,
+        "lodging": 368,
+        "activities": 81,
+        "food": 210,
+        "local_transport": 75,
+        "total": 1834,
+        "remaining": 116,
+        "within_budget": true
+      },
+      "assumptions": [
+        "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+        "The budget is the whole-party total in US dollars.",
+        "The party is 1 traveler in 1 room.",
+        "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+        "Kansai Airport (KIX) to central Kyoto is about 75 minutes by Haruka express or airport bus."
+      ]
+    },
+    "question": null
+  }
+}

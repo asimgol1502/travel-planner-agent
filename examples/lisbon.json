@@ -1,0 +1,15 @@
+{
+  "origin": "New York (JFK)",
+  "destination": "Lisbon",
+  "dates": {
+    "start": "2026-06-12",
+    "end": "2026-06-15"
+  },
+  "budget": 1300,
+  "travelers": 1,
+  "preferences": {
+    "pace": "relaxed",
+    "interests": ["viewpoints", "music", "food"],
+    "dietary": "no restrictions"
+  }
+}

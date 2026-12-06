@@ -1,0 +1,15 @@
+{
+  "origin": "New York (JFK)",
+  "destination": "Atlantis",
+  "dates": {
+    "start": "2026-07-01",
+    "end": "2026-07-04"
+  },
+  "budget": 2000,
+  "travelers": 1,
+  "preferences": {
+    "pace": "moderate",
+    "interests": ["beaches"],
+    "dietary": "none"
+  }
+}

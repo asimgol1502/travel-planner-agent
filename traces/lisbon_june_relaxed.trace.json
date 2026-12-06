@@ -1,0 +1,2214 @@
+{
+  "trace_version": 1,
+  "run_id": "lisbon-2026-06-12",
+  "mode": "offline",
+  "model": "offline-deterministic",
+  "started_at": "2026-12-04T09:35:05Z",
+  "finished_at": "2026-12-04T09:35:05Z",
+  "input": {
+    "origin": "New York (JFK)",
+    "destination": "Lisbon",
+    "dates": {
+      "start": "2026-06-12",
+      "end": "2026-06-15"
+    },
+    "budget": 1300,
+    "travelers": 1,
+    "preferences": {
+      "pace": "relaxed",
+      "interests": [
+        "viewpoints",
+        "music",
+        "food"
+      ],
+      "dietary": "no restrictions"
+    }
+  },
+  "status": "success",
+  "clean": true,
+  "termination_reason": "final_itinerary",
+  "steps": 8,
+  "tools": [
+    "weather_lookup",
+    "flight_lookup",
+    "hotel_lookup",
+    "attraction_lookup",
+    "day_planner"
+  ],
+  "highlights": [
+    "Step 3: hotel_lookup returned NO_RESULTS. No lodging in Lisbon matched neighborhood=Alfama, min_rating=4.7, max_nightly=$206. 3 hotels are in the catalog; none survived the filter. Step 4 retried with hotel_lookup.",
+    "Step 6: day_planner in value mode totaled $1388, which is over the $1300 budget. Step 7 replanned with day_planner (economy mode)."
+  ],
+  "question": null,
+  "events": [
+    {
+      "step": 1,
+      "kind": "decision",
+      "thought": "I'll start with the forecast so rainy days can prefer indoor stops.",
+      "action": "tool",
+      "tool": "weather_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15"
+      }
+    },
+    {
+      "step": 1,
+      "kind": "observation",
+      "tool": "weather_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15"
+      },
+      "ok": true,
+      "result": {
+        "destination": "Lisbon",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15",
+        "days": [
+          {
+            "date": "2026-06-12",
+            "weekday": "Friday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-13",
+            "weekday": "Saturday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-14",
+            "weekday": "Sunday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-15",
+            "weekday": "Monday",
+            "high_c": 27,
+            "low_c": 16,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation"
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 2,
+      "kind": "decision",
+      "thought": "Next I need a round-trip fare from New York (JFK) to Lisbon. I'll ask for nonstop economy first.",
+      "action": "tool",
+      "tool": "flight_lookup",
+      "arguments": {
+        "origin": "New York (JFK)",
+        "destination": "Lisbon",
+        "depart_date": "2026-06-12",
+        "return_date": "2026-06-15",
+        "passengers": 1,
+        "cabin": "economy",
+        "max_stops": 0
+      }
+    },
+    {
+      "step": 2,
+      "kind": "observation",
+      "tool": "flight_lookup",
+      "arguments": {
+        "origin": "New York (JFK)",
+        "destination": "Lisbon",
+        "depart_date": "2026-06-12",
+        "return_date": "2026-06-15",
+        "passengers": 1,
+        "cabin": "economy",
+        "max_stops": 0
+      },
+      "ok": true,
+      "result": {
+        "origin": "New York",
+        "destination": "Lisbon",
+        "depart_date": "2026-06-12",
+        "return_date": "2026-06-15",
+        "cabin": "economy",
+        "max_stops": 0,
+        "offers": [
+          {
+            "id": "JFK-LIS-0-economy",
+            "origin_airport": "JFK",
+            "destination_airport": "LIS",
+            "origin_city": "New York",
+            "destination_city": "Lisbon",
+            "depart_date": "2026-06-12",
+            "return_date": "2026-06-15",
+            "stops": 0,
+            "via": null,
+            "cabin": "economy",
+            "passengers": 1,
+            "price_per_person_usd": 680,
+            "total_usd": 680,
+            "duration_hours": 7.5,
+            "transfer_note": "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare.",
+            "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+            "source": "mock"
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 3,
+      "kind": "decision",
+      "thought": "I'll look in Alfama first, rating at least 4.7, capped at $206 a night so meals and transit still fit.",
+      "action": "tool",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "check_in": "2026-06-12",
+        "check_out": "2026-06-15",
+        "guests": 1,
+        "max_nightly": 206,
+        "min_rating": 4.7,
+        "neighborhood": "Alfama"
+      }
+    },
+    {
+      "step": 3,
+      "kind": "observation",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "check_in": "2026-06-12",
+        "check_out": "2026-06-15",
+        "guests": 1,
+        "max_nightly": 206,
+        "min_rating": 4.7,
+        "neighborhood": "Alfama"
+      },
+      "ok": false,
+      "result": null,
+      "error": {
+        "code": "NO_RESULTS",
+        "message": "No lodging in Lisbon matched neighborhood=Alfama, min_rating=4.7, max_nightly=$206. 3 hotels are in the catalog; none survived the filter.",
+        "details": {
+          "suggestion": "Drop the neighborhood or lower min_rating.",
+          "filters": {
+            "neighborhood": "Alfama",
+            "min_rating": 4.7,
+            "max_nightly": 206,
+            "guests": 1
+          }
+        }
+      }
+    },
+    {
+      "step": 4,
+      "kind": "decision",
+      "thought": "The neighborhood search returned no rooms (No lodging in Lisbon matched neighborhood=Alfama, min_rating=4.7, max_nightly=$206. 3 hotels are in the catalog; none survived the filter.). I'll drop the neighborhood and accept a lower rating.",
+      "action": "tool",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "check_in": "2026-06-12",
+        "check_out": "2026-06-15",
+        "guests": 1,
+        "max_nightly": 206,
+        "min_rating": 3.5
+      }
+    },
+    {
+      "step": 4,
+      "kind": "observation",
+      "tool": "hotel_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "check_in": "2026-06-12",
+        "check_out": "2026-06-15",
+        "guests": 1,
+        "max_nightly": 206,
+        "min_rating": 3.5
+      },
+      "ok": true,
+      "result": {
+        "destination": "Lisbon",
+        "check_in": "2026-06-12",
+        "check_out": "2026-06-15",
+        "nights": 3,
+        "filters": {
+          "neighborhood": null,
+          "min_rating": 3.5,
+          "max_nightly": 206,
+          "guests": 1
+        },
+        "hotels": [
+          {
+            "id": "baixa-city-hotel",
+            "name": "Baixa City Hotel",
+            "neighborhood": "Baixa",
+            "nightly_usd": 128,
+            "rating": 4.3,
+            "max_guests": 2,
+            "summary": "A straightforward hotel on the grid, close to the Rossio metro."
+          },
+          {
+            "id": "intendente-guesthouse",
+            "name": "Intendente Guesthouse",
+            "neighborhood": "Intendente",
+            "nightly_usd": 74,
+            "rating": 3.8,
+            "max_guests": 2,
+            "summary": "A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby."
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 5,
+      "kind": "decision",
+      "thought": "I'll look up activities that match the interests: viewpoints, music, food.",
+      "action": "tool",
+      "tool": "attraction_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "kind": "observation",
+      "tool": "attraction_lookup",
+      "arguments": {
+        "destination": "Lisbon",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ]
+      },
+      "ok": true,
+      "result": {
+        "destination": "Lisbon",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ],
+        "activities": [
+          {
+            "id": "senhora-do-monte",
+            "name": "Miradouro da Senhora do Monte",
+            "short_name": "Senhora do Monte",
+            "tags": [
+              "viewpoints",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 1.5,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The high view over the castle and the river. Go before the light drops."
+          },
+          {
+            "id": "fado",
+            "name": "Fado in a small Alfama house",
+            "short_name": "Fado",
+            "tags": [
+              "music"
+            ],
+            "cost_usd": 32,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "evening",
+            "highlight": true,
+            "blurb": "A two-set fado sitting with one drink. The price is the cover, not a full dinner."
+          },
+          {
+            "id": "timeout-market",
+            "name": "Time Out Market",
+            "short_name": "Time Out Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 20,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not."
+          },
+          {
+            "id": "lx-factory",
+            "name": "LX Factory",
+            "short_name": "LX Factory",
+            "tags": [
+              "food",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free."
+          }
+        ],
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 6,
+      "kind": "decision",
+      "thought": "I have the forecast, a $680 flight, 2 hotels, and 4 activities. I'll ask the day planner for a value itinerary at Baixa City Hotel.",
+      "action": "tool",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Lisbon",
+        "origin": "New York (JFK)",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15",
+        "budget": 1300,
+        "travelers": 1,
+        "pace": "relaxed",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ],
+        "dietary": "no restrictions",
+        "spending_mode": "value",
+        "flight": {
+          "id": "JFK-LIS-0-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "LIS",
+          "origin_city": "New York",
+          "destination_city": "Lisbon",
+          "depart_date": "2026-06-12",
+          "return_date": "2026-06-15",
+          "stops": 0,
+          "via": null,
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 680,
+          "total_usd": 680,
+          "duration_hours": 7.5,
+          "transfer_note": "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare.",
+          "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "baixa-city-hotel",
+          "name": "Baixa City Hotel",
+          "neighborhood": "Baixa",
+          "nightly_usd": 128,
+          "rating": 4.3,
+          "max_guests": 2,
+          "summary": "A straightforward hotel on the grid, close to the Rossio metro."
+        },
+        "activities": [
+          {
+            "id": "senhora-do-monte",
+            "name": "Miradouro da Senhora do Monte",
+            "short_name": "Senhora do Monte",
+            "tags": [
+              "viewpoints",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 1.5,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The high view over the castle and the river. Go before the light drops."
+          },
+          {
+            "id": "fado",
+            "name": "Fado in a small Alfama house",
+            "short_name": "Fado",
+            "tags": [
+              "music"
+            ],
+            "cost_usd": 32,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "evening",
+            "highlight": true,
+            "blurb": "A two-set fado sitting with one drink. The price is the cover, not a full dinner."
+          },
+          {
+            "id": "timeout-market",
+            "name": "Time Out Market",
+            "short_name": "Time Out Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 20,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not."
+          },
+          {
+            "id": "lx-factory",
+            "name": "LX Factory",
+            "short_name": "LX Factory",
+            "tags": [
+              "food",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-06-12",
+            "weekday": "Friday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-13",
+            "weekday": "Saturday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-14",
+            "weekday": "Sunday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-15",
+            "weekday": "Monday",
+            "high_c": 27,
+            "low_c": 16,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation"
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "kind": "observation",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Lisbon",
+        "origin": "New York (JFK)",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15",
+        "budget": 1300,
+        "travelers": 1,
+        "pace": "relaxed",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ],
+        "dietary": "no restrictions",
+        "spending_mode": "value",
+        "flight": {
+          "id": "JFK-LIS-0-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "LIS",
+          "origin_city": "New York",
+          "destination_city": "Lisbon",
+          "depart_date": "2026-06-12",
+          "return_date": "2026-06-15",
+          "stops": 0,
+          "via": null,
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 680,
+          "total_usd": 680,
+          "duration_hours": 7.5,
+          "transfer_note": "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare.",
+          "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "baixa-city-hotel",
+          "name": "Baixa City Hotel",
+          "neighborhood": "Baixa",
+          "nightly_usd": 128,
+          "rating": 4.3,
+          "max_guests": 2,
+          "summary": "A straightforward hotel on the grid, close to the Rossio metro."
+        },
+        "activities": [
+          {
+            "id": "senhora-do-monte",
+            "name": "Miradouro da Senhora do Monte",
+            "short_name": "Senhora do Monte",
+            "tags": [
+              "viewpoints",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 1.5,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The high view over the castle and the river. Go before the light drops."
+          },
+          {
+            "id": "fado",
+            "name": "Fado in a small Alfama house",
+            "short_name": "Fado",
+            "tags": [
+              "music"
+            ],
+            "cost_usd": 32,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "evening",
+            "highlight": true,
+            "blurb": "A two-set fado sitting with one drink. The price is the cover, not a full dinner."
+          },
+          {
+            "id": "timeout-market",
+            "name": "Time Out Market",
+            "short_name": "Time Out Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 20,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not."
+          },
+          {
+            "id": "lx-factory",
+            "name": "LX Factory",
+            "short_name": "LX Factory",
+            "tags": [
+              "food",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-06-12",
+            "weekday": "Friday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-13",
+            "weekday": "Saturday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-14",
+            "weekday": "Sunday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-15",
+            "weekday": "Monday",
+            "high_c": 27,
+            "low_c": 16,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation"
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "itinerary": {
+          "destination": "Lisbon",
+          "origin": "New York (JFK)",
+          "start_date": "2026-06-12",
+          "end_date": "2026-06-15",
+          "travelers": 1,
+          "pace": "relaxed",
+          "interests": [
+            "viewpoints",
+            "music",
+            "food"
+          ],
+          "dietary": "no restrictions",
+          "spending_mode": "value",
+          "summary": "4 days in Lisbon using the higher-rated room comes to $1388, which is $88 over the $1300 budget.",
+          "flight": {
+            "id": "JFK-LIS-0-economy",
+            "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+            "origin_airport": "JFK",
+            "destination_airport": "LIS",
+            "stops": 0,
+            "cabin": "economy",
+            "total_usd": 680,
+            "price_per_person_usd": 680
+          },
+          "lodging": {
+            "id": "baixa-city-hotel",
+            "name": "Baixa City Hotel",
+            "neighborhood": "Baixa",
+            "nightly_usd": 128,
+            "nights": 3,
+            "rooms": 1,
+            "rating": 4.3,
+            "total_usd": 384
+          },
+          "days": [
+            {
+              "date": "2026-06-12",
+              "weekday": "Friday",
+              "title": "Arrive and see Fado",
+              "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "15:00",
+                  "kind": "transit",
+                  "name": "Arrive at LIS and transfer to Lisbon",
+                  "notes": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s). Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare. The round-trip fare is counted on this line.",
+                  "cost_usd": 680
+                },
+                {
+                  "time": "16:30",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Day pass and short rides, $12. The airport transfer is covered by this allowance.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "17:00",
+                  "kind": "lodging",
+                  "name": "Check in at Baixa City Hotel",
+                  "notes": "1 room at $128 per night. A straightforward hotel on the grid, close to the Rossio metro.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                  "cost_usd": 28
+                },
+                {
+                  "time": "20:30",
+                  "kind": "activity",
+                  "name": "Fado in a small Alfama house",
+                  "notes": "A two-set fado sitting with one drink. The price is the cover, not a full dinner. About 2 hours.",
+                  "cost_usd": 32
+                },
+                {
+                  "time": "22:30",
+                  "kind": "lodging",
+                  "name": "Stay at Baixa City Hotel",
+                  "notes": "1 room at $128 per night. A straightforward hotel on the grid, close to the Rossio metro.",
+                  "cost_usd": 128
+                }
+              ],
+              "day_cost_usd": 908
+            },
+            {
+              "date": "2026-06-13",
+              "weekday": "Saturday",
+              "title": "Senhora do Monte",
+              "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Miradouro da Senhora do Monte",
+                  "notes": "The high view over the castle and the river. Go before the light drops. About 1.5 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "16:15",
+                  "kind": "free",
+                  "name": "Open time in Lisbon",
+                  "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                  "cost_usd": 28
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Baixa City Hotel",
+                  "notes": "1 room at $128 per night. A straightforward hotel on the grid, close to the Rossio metro.",
+                  "cost_usd": 128
+                }
+              ],
+              "day_cost_usd": 196
+            },
+            {
+              "date": "2026-06-14",
+              "weekday": "Sunday",
+              "title": "LX Factory",
+              "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "LX Factory",
+                  "notes": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free. About 2 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "16:15",
+                  "kind": "free",
+                  "name": "Open time in Lisbon",
+                  "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                  "cost_usd": 28
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Baixa City Hotel",
+                  "notes": "1 room at $128 per night. A straightforward hotel on the grid, close to the Rossio metro.",
+                  "cost_usd": 128
+                }
+              ],
+              "day_cost_usd": 196
+            },
+            {
+              "date": "2026-06-15",
+              "weekday": "Monday",
+              "title": "Last morning: Time Out Market",
+              "weather": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "08:15",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Morning rides and the ride toward the airport, $12.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "09:00",
+                  "kind": "activity",
+                  "name": "Time Out Market",
+                  "notes": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not. About 1.5 hours.",
+                  "cost_usd": 20
+                },
+                {
+                  "time": "11:00",
+                  "kind": "lodging",
+                  "name": "Check out of Baixa City Hotel",
+                  "notes": "A straightforward hotel on the grid, close to the Rossio metro.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "12:30",
+                  "kind": "transit",
+                  "name": "Transfer to LIS and fly to JFK",
+                  "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "17:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed. Counted on the travel day, before boarding.",
+                  "cost_usd": 28
+                }
+              ],
+              "day_cost_usd": 88
+            }
+          ],
+          "budget": {
+            "currency": "USD",
+            "limit": 1300,
+            "flights": 680,
+            "lodging": 384,
+            "activities": 52,
+            "food": 224,
+            "local_transport": 48,
+            "total": 1388,
+            "remaining": -88,
+            "within_budget": false
+          },
+          "assumptions": [
+            "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+            "The budget is the whole-party total in US dollars.",
+            "The party is 1 traveler in 1 room.",
+            "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+            "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare."
+          ]
+        },
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 7,
+      "kind": "decision",
+      "thought": "The value plan totals $1388, which is $88 over the $1300 budget. I'll replan in economy mode at Intendente Guesthouse ($74 per night) instead of Baixa City Hotel.",
+      "action": "tool",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Lisbon",
+        "origin": "New York (JFK)",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15",
+        "budget": 1300,
+        "travelers": 1,
+        "pace": "relaxed",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ],
+        "dietary": "no restrictions",
+        "spending_mode": "economy",
+        "flight": {
+          "id": "JFK-LIS-0-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "LIS",
+          "origin_city": "New York",
+          "destination_city": "Lisbon",
+          "depart_date": "2026-06-12",
+          "return_date": "2026-06-15",
+          "stops": 0,
+          "via": null,
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 680,
+          "total_usd": 680,
+          "duration_hours": 7.5,
+          "transfer_note": "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare.",
+          "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "intendente-guesthouse",
+          "name": "Intendente Guesthouse",
+          "neighborhood": "Intendente",
+          "nightly_usd": 74,
+          "rating": 3.8,
+          "max_guests": 2,
+          "summary": "A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby."
+        },
+        "activities": [
+          {
+            "id": "senhora-do-monte",
+            "name": "Miradouro da Senhora do Monte",
+            "short_name": "Senhora do Monte",
+            "tags": [
+              "viewpoints",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 1.5,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The high view over the castle and the river. Go before the light drops."
+          },
+          {
+            "id": "fado",
+            "name": "Fado in a small Alfama house",
+            "short_name": "Fado",
+            "tags": [
+              "music"
+            ],
+            "cost_usd": 32,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "evening",
+            "highlight": true,
+            "blurb": "A two-set fado sitting with one drink. The price is the cover, not a full dinner."
+          },
+          {
+            "id": "timeout-market",
+            "name": "Time Out Market",
+            "short_name": "Time Out Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 20,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not."
+          },
+          {
+            "id": "lx-factory",
+            "name": "LX Factory",
+            "short_name": "LX Factory",
+            "tags": [
+              "food",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-06-12",
+            "weekday": "Friday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-13",
+            "weekday": "Saturday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-14",
+            "weekday": "Sunday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-15",
+            "weekday": "Monday",
+            "high_c": 27,
+            "low_c": 16,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation"
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "kind": "observation",
+      "tool": "day_planner",
+      "arguments": {
+        "destination": "Lisbon",
+        "origin": "New York (JFK)",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15",
+        "budget": 1300,
+        "travelers": 1,
+        "pace": "relaxed",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ],
+        "dietary": "no restrictions",
+        "spending_mode": "economy",
+        "flight": {
+          "id": "JFK-LIS-0-economy",
+          "origin_airport": "JFK",
+          "destination_airport": "LIS",
+          "origin_city": "New York",
+          "destination_city": "Lisbon",
+          "depart_date": "2026-06-12",
+          "return_date": "2026-06-15",
+          "stops": 0,
+          "via": null,
+          "cabin": "economy",
+          "passengers": 1,
+          "price_per_person_usd": 680,
+          "total_usd": 680,
+          "duration_hours": 7.5,
+          "transfer_note": "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare.",
+          "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+          "source": "mock"
+        },
+        "hotel": {
+          "id": "intendente-guesthouse",
+          "name": "Intendente Guesthouse",
+          "neighborhood": "Intendente",
+          "nightly_usd": 74,
+          "rating": 3.8,
+          "max_guests": 2,
+          "summary": "A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby."
+        },
+        "activities": [
+          {
+            "id": "senhora-do-monte",
+            "name": "Miradouro da Senhora do Monte",
+            "short_name": "Senhora do Monte",
+            "tags": [
+              "viewpoints",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 1.5,
+            "indoor": false,
+            "slot": "afternoon",
+            "highlight": true,
+            "blurb": "The high view over the castle and the river. Go before the light drops."
+          },
+          {
+            "id": "fado",
+            "name": "Fado in a small Alfama house",
+            "short_name": "Fado",
+            "tags": [
+              "music"
+            ],
+            "cost_usd": 32,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "evening",
+            "highlight": true,
+            "blurb": "A two-set fado sitting with one drink. The price is the cover, not a full dinner."
+          },
+          {
+            "id": "timeout-market",
+            "name": "Time Out Market",
+            "short_name": "Time Out Market",
+            "tags": [
+              "food"
+            ],
+            "cost_usd": 20,
+            "duration_hours": 1.5,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not."
+          },
+          {
+            "id": "lx-factory",
+            "name": "LX Factory",
+            "short_name": "LX Factory",
+            "tags": [
+              "food",
+              "sightseeing"
+            ],
+            "cost_usd": 0,
+            "duration_hours": 2,
+            "indoor": true,
+            "slot": "afternoon",
+            "highlight": false,
+            "blurb": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free."
+          }
+        ],
+        "weather": [
+          {
+            "date": "2026-06-12",
+            "weekday": "Friday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-13",
+            "weekday": "Saturday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-14",
+            "weekday": "Sunday",
+            "high_c": 29,
+            "low_c": 18,
+            "conditions": "sunny",
+            "precip_probability": 10,
+            "indoor_preferred": false,
+            "summary": "Sunny, high 29°C / low 18°C, 10% chance of precipitation"
+          },
+          {
+            "date": "2026-06-15",
+            "weekday": "Monday",
+            "high_c": 27,
+            "low_c": 16,
+            "conditions": "partly cloudy",
+            "precip_probability": 25,
+            "indoor_preferred": false,
+            "summary": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation"
+          }
+        ]
+      },
+      "ok": true,
+      "result": {
+        "itinerary": {
+          "destination": "Lisbon",
+          "origin": "New York (JFK)",
+          "start_date": "2026-06-12",
+          "end_date": "2026-06-15",
+          "travelers": 1,
+          "pace": "relaxed",
+          "interests": [
+            "viewpoints",
+            "music",
+            "food"
+          ],
+          "dietary": "no restrictions",
+          "spending_mode": "economy",
+          "summary": "4 days in Lisbon from New York (JFK), 2026-06-12 to 2026-06-15, at a relaxed pace for 1 traveler. Stay at Intendente Guesthouse in Intendente (3 nights, 1 room). The plan comes to $1226 of the $1300 budget, with $74 left.",
+          "flight": {
+            "id": "JFK-LIS-0-economy",
+            "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+            "origin_airport": "JFK",
+            "destination_airport": "LIS",
+            "stops": 0,
+            "cabin": "economy",
+            "total_usd": 680,
+            "price_per_person_usd": 680
+          },
+          "lodging": {
+            "id": "intendente-guesthouse",
+            "name": "Intendente Guesthouse",
+            "neighborhood": "Intendente",
+            "nightly_usd": 74,
+            "nights": 3,
+            "rooms": 1,
+            "rating": 3.8,
+            "total_usd": 222
+          },
+          "days": [
+            {
+              "date": "2026-06-12",
+              "weekday": "Friday",
+              "title": "Arrive and see Fado",
+              "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "15:00",
+                  "kind": "transit",
+                  "name": "Arrive at LIS and transfer to Lisbon",
+                  "notes": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s). Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare. The round-trip fare is counted on this line.",
+                  "cost_usd": 680
+                },
+                {
+                  "time": "16:30",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Day pass and short rides, $12. The airport transfer is covered by this allowance.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "17:00",
+                  "kind": "lodging",
+                  "name": "Check in at Intendente Guesthouse",
+                  "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                  "cost_usd": 28
+                },
+                {
+                  "time": "20:30",
+                  "kind": "activity",
+                  "name": "Fado in a small Alfama house",
+                  "notes": "A two-set fado sitting with one drink. The price is the cover, not a full dinner. About 2 hours.",
+                  "cost_usd": 32
+                },
+                {
+                  "time": "22:30",
+                  "kind": "lodging",
+                  "name": "Stay at Intendente Guesthouse",
+                  "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                  "cost_usd": 74
+                }
+              ],
+              "day_cost_usd": 854
+            },
+            {
+              "date": "2026-06-13",
+              "weekday": "Saturday",
+              "title": "Senhora do Monte",
+              "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "Miradouro da Senhora do Monte",
+                  "notes": "The high view over the castle and the river. Go before the light drops. About 1.5 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "16:15",
+                  "kind": "free",
+                  "name": "Open time in Lisbon",
+                  "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                  "cost_usd": 28
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Intendente Guesthouse",
+                  "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                  "cost_usd": 74
+                }
+              ],
+              "day_cost_usd": 142
+            },
+            {
+              "date": "2026-06-14",
+              "weekday": "Sunday",
+              "title": "LX Factory",
+              "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "08:00",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "08:40",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "12:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "14:30",
+                  "kind": "activity",
+                  "name": "LX Factory",
+                  "notes": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free. About 2 hours.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "16:15",
+                  "kind": "free",
+                  "name": "Open time in Lisbon",
+                  "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "19:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                  "cost_usd": 28
+                },
+                {
+                  "time": "21:30",
+                  "kind": "lodging",
+                  "name": "Stay at Intendente Guesthouse",
+                  "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                  "cost_usd": 74
+                }
+              ],
+              "day_cost_usd": 142
+            },
+            {
+              "date": "2026-06-15",
+              "weekday": "Monday",
+              "title": "Last morning: Time Out Market",
+              "weather": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation",
+              "note": "The forecast is comfortable for outdoor stops.",
+              "blocks": [
+                {
+                  "time": "07:30",
+                  "kind": "meal",
+                  "name": "Coffee and a pastel de nata",
+                  "notes": "Stand at the counter if the place is busy.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "08:15",
+                  "kind": "transport",
+                  "name": "Local transit",
+                  "notes": "Morning rides and the ride toward the airport, $12.",
+                  "cost_usd": 12
+                },
+                {
+                  "time": "09:00",
+                  "kind": "activity",
+                  "name": "Time Out Market",
+                  "notes": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not. About 1.5 hours.",
+                  "cost_usd": 20
+                },
+                {
+                  "time": "11:00",
+                  "kind": "lodging",
+                  "name": "Check out of Intendente Guesthouse",
+                  "notes": "A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "11:30",
+                  "kind": "meal",
+                  "name": "Tasca lunch plate",
+                  "notes": "The grilled fish or the daily stew, plus a small side.",
+                  "cost_usd": 16
+                },
+                {
+                  "time": "12:30",
+                  "kind": "transit",
+                  "name": "Transfer to LIS and fly to JFK",
+                  "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+                  "cost_usd": 0
+                },
+                {
+                  "time": "17:00",
+                  "kind": "meal",
+                  "name": "Dinner near the hotel",
+                  "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed. Counted on the travel day, before boarding.",
+                  "cost_usd": 28
+                }
+              ],
+              "day_cost_usd": 88
+            }
+          ],
+          "budget": {
+            "currency": "USD",
+            "limit": 1300,
+            "flights": 680,
+            "lodging": 222,
+            "activities": 52,
+            "food": 224,
+            "local_transport": 48,
+            "total": 1226,
+            "remaining": 74,
+            "within_budget": true
+          },
+          "assumptions": [
+            "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+            "The budget is the whole-party total in US dollars.",
+            "The party is 1 traveler in 1 room.",
+            "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+            "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare."
+          ]
+        },
+        "source": "mock"
+      },
+      "error": null
+    },
+    {
+      "step": 8,
+      "kind": "decision",
+      "thought": "The economy plan is $1226 of the $1300 budget, with $74 left. I'll stop and submit it.",
+      "action": "finish",
+      "itinerary": {
+        "destination": "Lisbon",
+        "origin": "New York (JFK)",
+        "start_date": "2026-06-12",
+        "end_date": "2026-06-15",
+        "travelers": 1,
+        "pace": "relaxed",
+        "interests": [
+          "viewpoints",
+          "music",
+          "food"
+        ],
+        "dietary": "no restrictions",
+        "spending_mode": "economy",
+        "summary": "4 days in Lisbon from New York (JFK), 2026-06-12 to 2026-06-15, at a relaxed pace for 1 traveler. Stay at Intendente Guesthouse in Intendente (3 nights, 1 room). The plan comes to $1226 of the $1300 budget, with $74 left.",
+        "flight": {
+          "id": "JFK-LIS-0-economy",
+          "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+          "origin_airport": "JFK",
+          "destination_airport": "LIS",
+          "stops": 0,
+          "cabin": "economy",
+          "total_usd": 680,
+          "price_per_person_usd": 680
+        },
+        "lodging": {
+          "id": "intendente-guesthouse",
+          "name": "Intendente Guesthouse",
+          "neighborhood": "Intendente",
+          "nightly_usd": 74,
+          "nights": 3,
+          "rooms": 1,
+          "rating": 3.8,
+          "total_usd": 222
+        },
+        "days": [
+          {
+            "date": "2026-06-12",
+            "weekday": "Friday",
+            "title": "Arrive and see Fado",
+            "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "07:30",
+                "kind": "meal",
+                "name": "Coffee and a pastel de nata",
+                "notes": "Stand at the counter if the place is busy.",
+                "cost_usd": 12
+              },
+              {
+                "time": "11:30",
+                "kind": "meal",
+                "name": "Tasca lunch plate",
+                "notes": "The grilled fish or the daily stew, plus a small side.",
+                "cost_usd": 16
+              },
+              {
+                "time": "15:00",
+                "kind": "transit",
+                "name": "Arrive at LIS and transfer to Lisbon",
+                "notes": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s). Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare. The round-trip fare is counted on this line.",
+                "cost_usd": 680
+              },
+              {
+                "time": "16:30",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Day pass and short rides, $12. The airport transfer is covered by this allowance.",
+                "cost_usd": 12
+              },
+              {
+                "time": "17:00",
+                "kind": "lodging",
+                "name": "Check in at Intendente Guesthouse",
+                "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                "cost_usd": 0
+              },
+              {
+                "time": "19:00",
+                "kind": "meal",
+                "name": "Dinner near the hotel",
+                "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                "cost_usd": 28
+              },
+              {
+                "time": "20:30",
+                "kind": "activity",
+                "name": "Fado in a small Alfama house",
+                "notes": "A two-set fado sitting with one drink. The price is the cover, not a full dinner. About 2 hours.",
+                "cost_usd": 32
+              },
+              {
+                "time": "22:30",
+                "kind": "lodging",
+                "name": "Stay at Intendente Guesthouse",
+                "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                "cost_usd": 74
+              }
+            ],
+            "day_cost_usd": 854
+          },
+          {
+            "date": "2026-06-13",
+            "weekday": "Saturday",
+            "title": "Senhora do Monte",
+            "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "08:00",
+                "kind": "meal",
+                "name": "Coffee and a pastel de nata",
+                "notes": "Stand at the counter if the place is busy.",
+                "cost_usd": 12
+              },
+              {
+                "time": "08:40",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+                "cost_usd": 12
+              },
+              {
+                "time": "12:30",
+                "kind": "meal",
+                "name": "Tasca lunch plate",
+                "notes": "The grilled fish or the daily stew, plus a small side.",
+                "cost_usd": 16
+              },
+              {
+                "time": "14:30",
+                "kind": "activity",
+                "name": "Miradouro da Senhora do Monte",
+                "notes": "The high view over the castle and the river. Go before the light drops. About 1.5 hours.",
+                "cost_usd": 0
+              },
+              {
+                "time": "16:15",
+                "kind": "free",
+                "name": "Open time in Lisbon",
+                "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+                "cost_usd": 0
+              },
+              {
+                "time": "19:00",
+                "kind": "meal",
+                "name": "Dinner near the hotel",
+                "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                "cost_usd": 28
+              },
+              {
+                "time": "21:30",
+                "kind": "lodging",
+                "name": "Stay at Intendente Guesthouse",
+                "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                "cost_usd": 74
+              }
+            ],
+            "day_cost_usd": 142
+          },
+          {
+            "date": "2026-06-14",
+            "weekday": "Sunday",
+            "title": "LX Factory",
+            "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "08:00",
+                "kind": "meal",
+                "name": "Coffee and a pastel de nata",
+                "notes": "Stand at the counter if the place is busy.",
+                "cost_usd": 12
+              },
+              {
+                "time": "08:40",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+                "cost_usd": 12
+              },
+              {
+                "time": "12:30",
+                "kind": "meal",
+                "name": "Tasca lunch plate",
+                "notes": "The grilled fish or the daily stew, plus a small side.",
+                "cost_usd": 16
+              },
+              {
+                "time": "14:30",
+                "kind": "activity",
+                "name": "LX Factory",
+                "notes": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free. About 2 hours.",
+                "cost_usd": 0
+              },
+              {
+                "time": "16:15",
+                "kind": "free",
+                "name": "Open time in Lisbon",
+                "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+                "cost_usd": 0
+              },
+              {
+                "time": "19:00",
+                "kind": "meal",
+                "name": "Dinner near the hotel",
+                "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+                "cost_usd": 28
+              },
+              {
+                "time": "21:30",
+                "kind": "lodging",
+                "name": "Stay at Intendente Guesthouse",
+                "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                "cost_usd": 74
+              }
+            ],
+            "day_cost_usd": 142
+          },
+          {
+            "date": "2026-06-15",
+            "weekday": "Monday",
+            "title": "Last morning: Time Out Market",
+            "weather": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation",
+            "note": "The forecast is comfortable for outdoor stops.",
+            "blocks": [
+              {
+                "time": "07:30",
+                "kind": "meal",
+                "name": "Coffee and a pastel de nata",
+                "notes": "Stand at the counter if the place is busy.",
+                "cost_usd": 12
+              },
+              {
+                "time": "08:15",
+                "kind": "transport",
+                "name": "Local transit",
+                "notes": "Morning rides and the ride toward the airport, $12.",
+                "cost_usd": 12
+              },
+              {
+                "time": "09:00",
+                "kind": "activity",
+                "name": "Time Out Market",
+                "notes": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not. About 1.5 hours.",
+                "cost_usd": 20
+              },
+              {
+                "time": "11:00",
+                "kind": "lodging",
+                "name": "Check out of Intendente Guesthouse",
+                "notes": "A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+                "cost_usd": 0
+              },
+              {
+                "time": "11:30",
+                "kind": "meal",
+                "name": "Tasca lunch plate",
+                "notes": "The grilled fish or the daily stew, plus a small side.",
+                "cost_usd": 16
+              },
+              {
+                "time": "12:30",
+                "kind": "transit",
+                "name": "Transfer to LIS and fly to JFK",
+                "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+                "cost_usd": 0
+              },
+              {
+                "time": "17:00",
+                "kind": "meal",
+                "name": "Dinner near the hotel",
+                "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed. Counted on the travel day, before boarding.",
+                "cost_usd": 28
+              }
+            ],
+            "day_cost_usd": 88
+          }
+        ],
+        "budget": {
+          "currency": "USD",
+          "limit": 1300,
+          "flights": 680,
+          "lodging": 222,
+          "activities": 52,
+          "food": 224,
+          "local_transport": 48,
+          "total": 1226,
+          "remaining": 74,
+          "within_budget": true
+        },
+        "assumptions": [
+          "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+          "The budget is the whole-party total in US dollars.",
+          "The party is 1 traveler in 1 room.",
+          "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+          "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare."
+        ]
+      }
+    }
+  ],
+  "result": {
+    "status": "success",
+    "itinerary": {
+      "destination": "Lisbon",
+      "origin": "New York (JFK)",
+      "start_date": "2026-06-12",
+      "end_date": "2026-06-15",
+      "travelers": 1,
+      "pace": "relaxed",
+      "interests": [
+        "viewpoints",
+        "music",
+        "food"
+      ],
+      "dietary": "no restrictions",
+      "spending_mode": "economy",
+      "summary": "4 days in Lisbon from New York (JFK), 2026-06-12 to 2026-06-15, at a relaxed pace for 1 traveler. Stay at Intendente Guesthouse in Intendente (3 nights, 1 room). The plan comes to $1226 of the $1300 budget, with $74 left.",
+      "flight": {
+        "id": "JFK-LIS-0-economy",
+        "summary": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s)",
+        "origin_airport": "JFK",
+        "destination_airport": "LIS",
+        "stops": 0,
+        "cabin": "economy",
+        "total_usd": 680,
+        "price_per_person_usd": 680
+      },
+      "lodging": {
+        "id": "intendente-guesthouse",
+        "name": "Intendente Guesthouse",
+        "neighborhood": "Intendente",
+        "nightly_usd": 74,
+        "nights": 3,
+        "rooms": 1,
+        "rating": 3.8,
+        "total_usd": 222
+      },
+      "days": [
+        {
+          "date": "2026-06-12",
+          "weekday": "Friday",
+          "title": "Arrive and see Fado",
+          "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "07:30",
+              "kind": "meal",
+              "name": "Coffee and a pastel de nata",
+              "notes": "Stand at the counter if the place is busy.",
+              "cost_usd": 12
+            },
+            {
+              "time": "11:30",
+              "kind": "meal",
+              "name": "Tasca lunch plate",
+              "notes": "The grilled fish or the daily stew, plus a small side.",
+              "cost_usd": 16
+            },
+            {
+              "time": "15:00",
+              "kind": "transit",
+              "name": "Arrive at LIS and transfer to Lisbon",
+              "notes": "JFK → LIS, economy, 7.5 hours outbound, 0 stop(s). Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare. The round-trip fare is counted on this line.",
+              "cost_usd": 680
+            },
+            {
+              "time": "16:30",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Day pass and short rides, $12. The airport transfer is covered by this allowance.",
+              "cost_usd": 12
+            },
+            {
+              "time": "17:00",
+              "kind": "lodging",
+              "name": "Check in at Intendente Guesthouse",
+              "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+              "cost_usd": 0
+            },
+            {
+              "time": "19:00",
+              "kind": "meal",
+              "name": "Dinner near the hotel",
+              "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+              "cost_usd": 28
+            },
+            {
+              "time": "20:30",
+              "kind": "activity",
+              "name": "Fado in a small Alfama house",
+              "notes": "A two-set fado sitting with one drink. The price is the cover, not a full dinner. About 2 hours.",
+              "cost_usd": 32
+            },
+            {
+              "time": "22:30",
+              "kind": "lodging",
+              "name": "Stay at Intendente Guesthouse",
+              "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+              "cost_usd": 74
+            }
+          ],
+          "day_cost_usd": 854
+        },
+        {
+          "date": "2026-06-13",
+          "weekday": "Saturday",
+          "title": "Senhora do Monte",
+          "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "08:00",
+              "kind": "meal",
+              "name": "Coffee and a pastel de nata",
+              "notes": "Stand at the counter if the place is busy.",
+              "cost_usd": 12
+            },
+            {
+              "time": "08:40",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+              "cost_usd": 12
+            },
+            {
+              "time": "12:30",
+              "kind": "meal",
+              "name": "Tasca lunch plate",
+              "notes": "The grilled fish or the daily stew, plus a small side.",
+              "cost_usd": 16
+            },
+            {
+              "time": "14:30",
+              "kind": "activity",
+              "name": "Miradouro da Senhora do Monte",
+              "notes": "The high view over the castle and the river. Go before the light drops. About 1.5 hours.",
+              "cost_usd": 0
+            },
+            {
+              "time": "16:15",
+              "kind": "free",
+              "name": "Open time in Lisbon",
+              "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+              "cost_usd": 0
+            },
+            {
+              "time": "19:00",
+              "kind": "meal",
+              "name": "Dinner near the hotel",
+              "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+              "cost_usd": 28
+            },
+            {
+              "time": "21:30",
+              "kind": "lodging",
+              "name": "Stay at Intendente Guesthouse",
+              "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+              "cost_usd": 74
+            }
+          ],
+          "day_cost_usd": 142
+        },
+        {
+          "date": "2026-06-14",
+          "weekday": "Sunday",
+          "title": "LX Factory",
+          "weather": "Sunny, high 29°C / low 18°C, 10% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "08:00",
+              "kind": "meal",
+              "name": "Coffee and a pastel de nata",
+              "notes": "Stand at the counter if the place is busy.",
+              "cost_usd": 12
+            },
+            {
+              "time": "08:40",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Bus, subway, or a short taxi, $12 set aside for the day.",
+              "cost_usd": 12
+            },
+            {
+              "time": "12:30",
+              "kind": "meal",
+              "name": "Tasca lunch plate",
+              "notes": "The grilled fish or the daily stew, plus a small side.",
+              "cost_usd": 16
+            },
+            {
+              "time": "14:30",
+              "kind": "activity",
+              "name": "LX Factory",
+              "notes": "Bookshops and courtyards in an old industrial block under the bridge. Wandering is free. About 2 hours.",
+              "cost_usd": 0
+            },
+            {
+              "time": "16:15",
+              "kind": "free",
+              "name": "Open time in Lisbon",
+              "notes": "Left open on purpose. A relaxed day keeps one planned stop and time to wander.",
+              "cost_usd": 0
+            },
+            {
+              "time": "19:00",
+              "kind": "meal",
+              "name": "Dinner near the hotel",
+              "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed.",
+              "cost_usd": 28
+            },
+            {
+              "time": "21:30",
+              "kind": "lodging",
+              "name": "Stay at Intendente Guesthouse",
+              "notes": "1 room at $74 per night. A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+              "cost_usd": 74
+            }
+          ],
+          "day_cost_usd": 142
+        },
+        {
+          "date": "2026-06-15",
+          "weekday": "Monday",
+          "title": "Last morning: Time Out Market",
+          "weather": "Partly cloudy, high 27°C / low 16°C, 25% chance of precipitation",
+          "note": "The forecast is comfortable for outdoor stops.",
+          "blocks": [
+            {
+              "time": "07:30",
+              "kind": "meal",
+              "name": "Coffee and a pastel de nata",
+              "notes": "Stand at the counter if the place is busy.",
+              "cost_usd": 12
+            },
+            {
+              "time": "08:15",
+              "kind": "transport",
+              "name": "Local transit",
+              "notes": "Morning rides and the ride toward the airport, $12.",
+              "cost_usd": 12
+            },
+            {
+              "time": "09:00",
+              "kind": "activity",
+              "name": "Time Out Market",
+              "notes": "One proper plate, not a crawl of every stall. Easy to keep vegetarian or not. About 1.5 hours.",
+              "cost_usd": 20
+            },
+            {
+              "time": "11:00",
+              "kind": "lodging",
+              "name": "Check out of Intendente Guesthouse",
+              "notes": "A small guesthouse a few stops east of Baixa, with a quiet room and a simple breakfast nearby.",
+              "cost_usd": 0
+            },
+            {
+              "time": "11:30",
+              "kind": "meal",
+              "name": "Tasca lunch plate",
+              "notes": "The grilled fish or the daily stew, plus a small side.",
+              "cost_usd": 16
+            },
+            {
+              "time": "12:30",
+              "kind": "transit",
+              "name": "Transfer to LIS and fly to JFK",
+              "notes": "The return flight is included in the round-trip fare already counted on the arrival day.",
+              "cost_usd": 0
+            },
+            {
+              "time": "17:00",
+              "kind": "meal",
+              "name": "Dinner near the hotel",
+              "notes": "A short petiscos sitting, not a tasting menu. Dinner is a longer sitting because the pace is relaxed. Counted on the travel day, before boarding.",
+              "cost_usd": 28
+            }
+          ],
+          "day_cost_usd": 88
+        }
+      ],
+      "budget": {
+        "currency": "USD",
+        "limit": 1300,
+        "flights": 680,
+        "lodging": 222,
+        "activities": 52,
+        "food": 224,
+        "local_transport": 48,
+        "total": 1226,
+        "remaining": 74,
+        "within_budget": true
+      },
+      "assumptions": [
+        "Airfare, rooms, activities, meals, and local transit are deterministic mock prices, not live quotes.",
+        "The budget is the whole-party total in US dollars.",
+        "The party is 1 traveler in 1 room.",
+        "Meal prices are daily allowances chosen for the dietary preference, not restaurant reservations.",
+        "Lisbon Airport (LIS) to downtown is about 25 minutes by metro or rideshare."
+      ]
+    },
+    "question": null
+  }
+}
